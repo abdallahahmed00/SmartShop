@@ -9,7 +9,7 @@ namespace E_Commerce.API.Controllers
 
     public class ProductImageController : AppControllerBase
     {
-        [HttpPost(Router.ProductRouting.AddImage)]
+        [HttpPost(Router.ProductImageRouting.AddImage)]
         [Consumes("multipart/form-data")]
 
         public async Task<IActionResult> AddImage(AddProductImageCommand command)
@@ -17,7 +17,7 @@ namespace E_Commerce.API.Controllers
             var result = await _mediator.Send(command);
             return NewResult(result);
         }
-        [HttpDelete(Router.ProductRouting.Delete)]
+        [HttpDelete(Router.ProductImageRouting.Delete)]
 
         public async Task<IActionResult> DeleteImage(DeleteProductImageCommand command)
         {
@@ -39,5 +39,13 @@ namespace E_Commerce.API.Controllers
             return NewResult(result);
 
         }
+        [HttpGet(Router.ProductImageRouting.GetAllImageForProductBySku)]
+        public async Task<IActionResult> GetAllImageForProductBySku([FromRoute] string sku)
+        {
+            var result = await _mediator.Send(new GetProductImageBySkuQuery { ProductSku = sku });
+            return NewResult(result);
+
+        }
+
     }
 }
