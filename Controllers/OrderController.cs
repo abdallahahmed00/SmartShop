@@ -31,7 +31,7 @@ namespace E_Commerce.API.Controllers
         public async Task<IActionResult> Cancel([FromBody] CancelOrderCommand command)
         {
             var result = await _mediator.Send(command);
-            return Ok(result);
+            return NewResult(result);
         }
         [HttpGet(Router.OrderRouting.GetAll)]
         public async Task<IActionResult> GetOrdersForAdmin(
@@ -47,6 +47,13 @@ namespace E_Commerce.API.Controllers
             var response = await _mediator.Send(query);
 
             return Ok(response.Data);
+        }
+        [HttpPost(Router.OrderRouting.ConfirmOrder)]
+        public async Task<ActionResult> ConfirmOrder(int orderId)
+        {
+            var command = new ConfirmOrderCommand { OrderId = orderId };
+            var result = await _mediator.Send(command);
+            return NewResult(result);
         }
     }
 }
